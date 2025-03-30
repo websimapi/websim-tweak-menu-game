@@ -1,260 +1,69 @@
 import * as config from 'config';
 
-// Game state
-let gameState = {
-    numberGuess: {
-        targetNumber: Math.floor(Math.random() * 100) + 1,
-        attempts: 0,
-        lastResult: ""
-    },
-    rockPaperScissors: {
-        computerChoice: -1,
-        result: ""
-    },
-    diceGame: {
-        computerRoll: -1,
-        result: ""
-    },
-    colorMatch: {
-        targetColor: {
-            r: Math.floor(Math.random() * 256),
-            g: Math.floor(Math.random() * 256),
-            b: Math.floor(Math.random() * 256)
-        },
-        score: 0,
-        attempts: 0
-    },
-    highLowCards: {
-        currentCard: Math.floor(Math.random() * 13) + 1,
-        nextCard: -1,
-        streak: 0
-    },
-    lastPlayButton: config.playButton
-};
-
+// Setup display element
 const gameStatusElement = document.getElementById('game-status');
+const showcaseElement = document.getElementById('showcase-area');
 
-// Number guessing game
-function playNumberGuess() {
-    const { targetNumber } = gameState.numberGuess;
-    const guess = config.playerGuess;
+// Render all tweakable values to the page
+function renderTweakableValues() {
+    // Create display for all tweakable values
+    let displayHTML = `
+        <h2>Tweakable Variables Showcase</h2>
+        <div class="value-display">
+            <p><strong>Integer Value:</strong> ${config.integerValue}</p>
+            <p><strong>Float Value:</strong> ${config.floatValue}</p>
+            <p><strong>Boolean Toggle:</strong> ${config.booleanToggle}</p>
+            <p><strong>String Value:</strong> "${config.stringValue}"</p>
+            
+            <div class="color-sample" style="background-color: ${config.colorHex}"></div>
+            <p><strong>Color (Hex):</strong> ${config.colorHex}</p>
+            
+            <div class="color-sample" style="background-color: rgb(${config.colorRGB.r}, ${config.colorRGB.g}, ${config.colorRGB.b})"></div>
+            <p><strong>Color (RGB):</strong> rgb(${config.colorRGB.r}, ${config.colorRGB.g}, ${config.colorRGB.b})</p>
+            
+            <p><strong>Object Value:</strong> x: ${config.objectValue.x}, y: ${config.objectValue.y}, z: ${config.objectValue.z}</p>
+            <p><strong>Array Value:</strong> [${config.arrayValue.join(', ')}]</p>
+            <p><strong>Range Value:</strong> <progress value="${config.rangeValue}" max="100"></progress> ${config.rangeValue}</p>
+            
+            <p><strong>Dropdown Value:</strong> ${['Small', 'Medium', 'Large'][config.dropdownValue]}</p>
+            
+            <svg height="100" width="100" style="background-color: #f0f0f0;">
+                <line x1="50" y1="50" x2="${50 + 40 * Math.cos(config.angleValue * Math.PI/180)}" 
+                      y2="${50 + 40 * Math.sin(config.angleValue * Math.PI/180)}" 
+                      style="stroke:red;stroke-width:2" />
+            </svg>
+            <p><strong>Angle Value:</strong> ${config.angleValue}°</p>
+            
+            <div class="position-display">
+                <div class="position-marker" style="left: ${config.position2D.x}px; top: ${config.position2D.y}px;"></div>
+            </div>
+            <p><strong>2D Position:</strong> x: ${config.position2D.x}, y: ${config.position2D.y}</p>
+            
+            <p><strong>3D Position:</strong> x: ${config.position3D.x}, y: ${config.position3D.y}, z: ${config.position3D.z}</p>
+            <p><strong>Time Value:</strong> ${config.timeValue}s</p>
+            <p><strong>Percentage Value:</strong> <div class="percentage-bar" style="width: ${config.percentageValue}%"></div> ${config.percentageValue}%</p>
+            <p><strong>Velocity Value:</strong> ${config.velocityValue} units/s</p>
+            <p><strong>Scale Value:</strong> <div style="display: inline-block; transform: scale(${config.scaleValue});">■</div> ${config.scaleValue}x</p>
+            
+            <p><strong>Flags:</strong> 
+                Option1: <span class="${config.flags.option1 ? 'flag-on' : 'flag-off'}">⬤</span>
+                Option2: <span class="${config.flags.option2 ? 'flag-on' : 'flag-off'}">⬤</span>
+                Option3: <span class="${config.flags.option3 ? 'flag-on' : 'flag-off'}">⬤</span>
+            </p>
+        </div>
+    `;
     
-    let result = "";
+    showcaseElement.innerHTML = displayHTML;
     
-    if (guess === targetNumber) {
-        result = `Congratulations! You guessed the number ${targetNumber} correctly in ${gameState.numberGuess.attempts + 1} attempts!`;
-        gameState.numberGuess.targetNumber = Math.floor(Math.random() * 100) + 1;
-        gameState.numberGuess.attempts = 0;
-    } else if (guess < targetNumber) {
-        result = `Too low! Try a higher number than ${guess}.`;
-        gameState.numberGuess.attempts++;
-    } else {
-        result = `Too high! Try a lower number than ${guess}.`;
-        gameState.numberGuess.attempts++;
-    }
-    
-    gameState.numberGuess.lastResult = result;
-    return result;
+    // Update the trigger button status
+    const buttonStatus = config.triggerButton % 2 === 0 ? "Ready" : "Triggered!";
+    gameStatusElement.textContent = `Trigger Button Status: ${buttonStatus}`;
 }
 
-// Rock Paper Scissors game
-function playRockPaperScissors() {
-    const choices = ["Rock", "Paper", "Scissors"];
-    const playerChoice = config.playerChoice;
-    const computerChoice = Math.floor(Math.random() * 3);
-    gameState.rockPaperScissors.computerChoice = computerChoice;
-    
-    let result = `You chose ${choices[playerChoice]}. Computer chose ${choices[computerChoice]}. `;
-    
-    if (playerChoice === computerChoice) {
-        result += "It's a tie!";
-    } else if (
-        (playerChoice === 0 && computerChoice === 2) || 
-        (playerChoice === 1 && computerChoice === 0) || 
-        (playerChoice === 2 && computerChoice === 1)
-    ) {
-        result += "You win!";
-    } else {
-        result += "Computer wins!";
-    }
-    
-    gameState.rockPaperScissors.result = result;
-    return result;
-}
+// Initialize and start update loop
+renderTweakableValues();
 
-// Dice game
-function playDiceGame() {
-    const playerRoll = config.playerRoll;
-    const computerRoll = Math.floor(Math.random() * 6) + 1;
-    gameState.diceGame.computerRoll = computerRoll;
-    
-    let result = `You rolled a ${playerRoll}. Computer rolled a ${computerRoll}. `;
-    
-    if (playerRoll > computerRoll) {
-        result += "You win!";
-    } else if (playerRoll < computerRoll) {
-        result += "Computer wins!";
-    } else {
-        result += "It's a tie!";
-    }
-    
-    gameState.diceGame.result = result;
-    return result;
-}
-
-// Color matching game
-function playColorMatch() {
-    const targetColor = gameState.colorMatch.targetColor;
-    const playerColor = {
-        r: config.redValue,
-        g: config.greenValue,
-        b: config.blueValue
-    };
-    
-    // Calculate difference
-    const difference = Math.sqrt(
-        Math.pow(targetColor.r - playerColor.r, 2) +
-        Math.pow(targetColor.g - playerColor.g, 2) +
-        Math.pow(targetColor.b - playerColor.b, 2)
-    );
-    
-    gameState.colorMatch.attempts++;
-    
-    let result = "";
-    
-    if (difference < 20) {
-        gameState.colorMatch.score += 100;
-        result = `Perfect match! The target color was rgb(${targetColor.r}, ${targetColor.g}, ${targetColor.b}). +100 points! Total score: ${gameState.colorMatch.score}`;
-        gameState.colorMatch.targetColor = {
-            r: Math.floor(Math.random() * 256),
-            g: Math.floor(Math.random() * 256),
-            b: Math.floor(Math.random() * 256)
-        };
-    } else if (difference < 50) {
-        gameState.colorMatch.score += 50;
-        result = `Close match! The target color was rgb(${targetColor.r}, ${targetColor.g}, ${targetColor.b}). +50 points! Total score: ${gameState.colorMatch.score}`;
-        gameState.colorMatch.targetColor = {
-            r: Math.floor(Math.random() * 256),
-            g: Math.floor(Math.random() * 256),
-            b: Math.floor(Math.random() * 256)
-        };
-    } else if (difference < 100) {
-        gameState.colorMatch.score += 10;
-        result = `Not bad! The target color was rgb(${targetColor.r}, ${targetColor.g}, ${targetColor.b}). +10 points! Total score: ${gameState.colorMatch.score}`;
-        gameState.colorMatch.targetColor = {
-            r: Math.floor(Math.random() * 256),
-            g: Math.floor(Math.random() * 256),
-            b: Math.floor(Math.random() * 256)
-        };
-    } else {
-        result = `Try again! Adjust your RGB values to get closer to the target color. Current difference: ${Math.floor(difference)}`;
-    }
-    
-    // Update the background with the player's color
-    document.body.style.backgroundColor = `rgb(${playerColor.r}, ${playerColor.g}, ${playerColor.b})`;
-    
-    return result;
-}
-
-// High-Low card game
-function playHighLowCards() {
-    const currentCard = gameState.highLowCards.currentCard;
-    const prediction = config.higherOrLower; // 1 for higher, 0 for lower
-    
-    const nextCard = Math.floor(Math.random() * 13) + 1;
-    gameState.highLowCards.nextCard = nextCard;
-    
-    let result = `Current card: ${currentCard}. Next card: ${nextCard}. `;
-    
-    if ((prediction === 1 && nextCard > currentCard) || (prediction === 0 && nextCard < currentCard)) {
-        gameState.highLowCards.streak++;
-        result += `Correct! Your streak is now ${gameState.highLowCards.streak}.`;
-    } else if (nextCard === currentCard) {
-        result += `Same card! Your streak continues at ${gameState.highLowCards.streak}.`;
-    } else {
-        result += `Wrong! Your streak of ${gameState.highLowCards.streak} has ended.`;
-        gameState.highLowCards.streak = 0;
-    }
-    
-    gameState.highLowCards.currentCard = nextCard;
-    
-    return result;
-}
-
-// Game selection and play
-function updateGame() {
-    const selectedGame = config.selectedGame;
-    const playButton = config.playButton;
-    
-    // Only update if the play button has changed
-    if (playButton === gameState.lastPlayButton) {
-        return;
-    }
-    
-    gameState.lastPlayButton = playButton;
-    
-    let result = "";
-    
-    switch (selectedGame) {
-        case 0:
-            result = playNumberGuess();
-            break;
-        case 1:
-            result = playRockPaperScissors();
-            break;
-        case 2:
-            result = playDiceGame();
-            break;
-        case 3:
-            result = playColorMatch();
-            break;
-        case 4:
-            result = playHighLowCards();
-            break;
-        default:
-            result = "Please select a valid game using the selectedGame control.";
-    }
-    
-    gameStatusElement.textContent = result;
-}
-
-// Initial game selection message
-function updateGameSelection() {
-    const selectedGame = config.selectedGame;
-    let message = "";
-    
-    switch (selectedGame) {
-        case 0:
-            message = "Number Guessing Game: Guess a number between 1 and 100. Change the playerGuess value and press play!";
-            break;
-        case 1:
-            message = "Rock Paper Scissors: Choose 0 (Rock), 1 (Paper), or 2 (Scissors) and press play!";
-            break;
-        case 2:
-            message = "Dice Game: Set your dice roll (1-6) and press play to see if you beat the computer!";
-            break;
-        case 3:
-            message = "Color Matching: Adjust RGB values to match the target color and press play!";
-            break;
-        case 4:
-            message = "High-Low Cards: Predict if the next card will be higher (1) or lower (0) than the current card and press play!";
-            break;
-        default:
-            message = "Please select a valid game.";
-    }
-    
-    gameStatusElement.textContent = message;
-}
-
-// Initialize the game
-updateGameSelection();
-
-// Update loop
+// Update loop to keep the display in sync with tweakable values
 setInterval(() => {
-    if (config.selectedGame !== gameState.lastSelectedGame) {
-        gameState.lastSelectedGame = config.selectedGame;
-        updateGameSelection();
-    }
-    updateGame();
+    renderTweakableValues();
 }, 100);
-

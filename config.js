@@ -1,32 +1,57 @@
-// Number Guessing Game Settings
-/* @tweakable Make a guess between 1 and 100 */
-export const playerGuess = 50;
+// Showcasing different tweakable data types
+/* @tweakable Basic number value (positive integer) */
+export const integerValue = 42;
 
-// Rock Paper Scissors Game
-/* @tweakable Choose: 0 = Rock, 1 = Paper, 2 = Scissors */
-export const playerChoice = 0;
+/* @tweakable Decimal/floating point value */
+export const floatValue = 3.14159;
 
-// Dice Game Settings
-/* @tweakable Roll the dice (1-6) */
-export const playerRoll = 3;
+/* @tweakable Boolean toggle (true/false) */
+export const booleanToggle = true;
 
-// Color Matching Game
-/* @tweakable Adjust red value (0-255) */
-export const redValue = 128;
-/* @tweakable Adjust green value (0-255) */
-export const greenValue = 128;
-/* @tweakable Adjust blue value (0-255) */
-export const blueValue = 128;
+/* @tweakable Text/string value */
+export const stringValue = "Hello World";
 
-// High-Low Card Game
-/* @tweakable Choose Higher (1) or Lower (0) for the next card */
-export const higherOrLower = 1;
+/* @tweakable Color selection (hex format) */
+export const colorHex = "#4CAF50";
 
-// Game Selection
-/* @tweakable Select game: 0 = Number Guess, 1 = Rock Paper Scissors, 2 = Dice Game, 3 = Color Match, 4 = High-Low Cards */
-export const selectedGame = 0;
+/* @tweakable Color selection (RGB format) */
+export const colorRGB = { r: 76, g: 175, b: 80 };
 
-// Game Controls
-/* @tweakable Press to play/continue (change to force refresh) */
-export const playButton = 0;
+/* @tweakable Simple object with multiple properties */
+export const objectValue = { x: 10, y: 20, z: 30 };
 
+/* @tweakable Array of values */
+export const arrayValue = [1, 2, 3, 4, 5];
+
+/* @tweakable Range selection (min: 0, max: 100) */
+export const rangeValue = 50;
+
+/* @tweakable Dropdown/selection from options (0: Small, 1: Medium, 2: Large) */
+export const dropdownValue = 1;
+
+/* @tweakable Angle in degrees (0-360) */
+export const angleValue = 45;
+
+/* @tweakable 2D coordinate/position */
+export const position2D = { x: 150, y: 150 };
+
+/* @tweakable 3D coordinate/position */
+export const position3D = { x: 0, y: 10, z: 5 };
+
+/* @tweakable Time value in seconds */
+export const timeValue = 5.5;
+
+/* @tweakable Percentage value (0-100) */
+export const percentageValue = 75;
+
+/* @tweakable Speed/velocity value */
+export const velocityValue = 10;
+
+/* @tweakable Scale/size multiplier */
+export const scaleValue = 1.5;
+
+/* @tweakable Multiple selection flags */
+export const flags = { option1: true, option2: false, option3: true };
+
+/* @tweakable Trigger button (change to activate) */
+export const triggerButton = 0;
