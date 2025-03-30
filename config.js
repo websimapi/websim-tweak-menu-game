@@ -55,3 +55,60 @@ export const flags = { option1: true, option2: false, option3: true };
 
 /* @tweakable Trigger button (change to activate) */
 export const triggerButton = 0;
+
+/* @tweakable 3D rotation (Euler angles in degrees) */
+export const rotation3D = { x: 45, y: 30, z: 15 };
+
+/* @tweakable 3D model scale */
+export const modelScale3D = { x: 1.0, y: 1.2, z: 0.8 };
+
+/* @tweakable Camera position in 3D space */
+export const cameraPosition = { x: 0, y: 5, z: 10 };
+
+/* @tweakable Field of view (FOV) for camera (in degrees) */
+export const fieldOfView = 75;
+
+/* @tweakable Light position in 3D scene */
+export const lightPosition = { x: 5, y: 10, z: 5 };
+
+/* @tweakable Light intensity (0-100) */
+export const lightIntensity = 80;
+
+/* @tweakable Light color */
+export const lightColor = "#FFFFAA";
+
+/* @tweakable Material properties */
+export const material = { 
+  roughness: 0.5, 
+  metalness: 0.3, 
+  opacity: 1.0 
+};
+
+/* @tweakable Animation curve (0: Linear, 1: Ease, 2: Ease-In, 3: Ease-Out, 4: Bounce) */
+export const animationCurve = 2;
+
+/* @tweakable Animation duration in seconds */
+export const animationDuration = 2.5;
+
+/* @tweakable Environment map intensity */
+export const envMapIntensity = 0.65;
+
+/* @tweakable Shadow properties */
+export const shadowSettings = { 
+  enabled: true, 
+  radius: 3, 
+  blur: 2, 
+  darkness: 0.5 
+};
+
+/* @tweakable Model preset (0: Cube, 1: Sphere, 2: Torus, 3: Character) */
+export const modelPreset = 1;
+
+/* @tweakable Particle system settings */
+export const particleSystem = {
+  count: 1000,
+  size: 0.1,
+  speed: 0.5,
+  color: "#00AAFF",
+  spread: 10
+};

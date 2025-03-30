@@ -50,6 +50,64 @@ function renderTweakableValues() {
                 Option2: <span class="${config.flags.option2 ? 'flag-on' : 'flag-off'}">⬤</span>
                 Option3: <span class="${config.flags.option3 ? 'flag-on' : 'flag-off'}">⬤</span>
             </p>
+
+            <h3>3D Interface Tweakables</h3>
+            
+            <p><strong>3D Rotation:</strong> x: ${config.rotation3D.x}°, y: ${config.rotation3D.y}°, z: ${config.rotation3D.z}°</p>
+            <div class="cube-preview" style="transform: rotateX(${config.rotation3D.x}deg) rotateY(${config.rotation3D.y}deg) rotateZ(${config.rotation3D.z}deg)"></div>
+            
+            <p><strong>3D Model Scale:</strong> x: ${config.modelScale3D.x}, y: ${config.modelScale3D.y}, z: ${config.modelScale3D.z}</p>
+            
+            <p><strong>Camera Position:</strong> x: ${config.cameraPosition.x}, y: ${config.cameraPosition.y}, z: ${config.cameraPosition.z}</p>
+            
+            <p><strong>Field of View:</strong> ${config.fieldOfView}°</p>
+            <div class="fov-preview">
+                <div class="fov-indicator" style="transform: rotateY(${-config.fieldOfView/2}deg)"></div>
+                <div class="fov-indicator" style="transform: rotateY(${config.fieldOfView/2}deg)"></div>
+            </div>
+            
+            <p><strong>Light Position:</strong> x: ${config.lightPosition.x}, y: ${config.lightPosition.y}, z: ${config.lightPosition.z}</p>
+            
+            <p><strong>Light Intensity:</strong> <progress value="${config.lightIntensity}" max="100"></progress> ${config.lightIntensity}%</p>
+            
+            <div class="color-sample" style="background-color: ${config.lightColor}"></div>
+            <p><strong>Light Color:</strong> ${config.lightColor}</p>
+            
+            <p><strong>Material Properties:</strong></p>
+            <ul>
+                <li>Roughness: <progress value="${config.material.roughness}" max="1" step="0.01"></progress> ${config.material.roughness}</li>
+                <li>Metalness: <progress value="${config.material.metalness}" max="1" step="0.01"></progress> ${config.material.metalness}</li>
+                <li>Opacity: <progress value="${config.material.opacity}" max="1" step="0.01"></progress> ${config.material.opacity}</li>
+            </ul>
+            
+            <p><strong>Animation Curve:</strong> ${['Linear', 'Ease', 'Ease-In', 'Ease-Out', 'Bounce'][config.animationCurve]}</p>
+            <div class="curve-preview curve-${config.animationCurve}"></div>
+            
+            <p><strong>Animation Duration:</strong> ${config.animationDuration}s</p>
+            
+            <p><strong>Environment Map Intensity:</strong> <progress value="${config.envMapIntensity}" max="1" step="0.01"></progress> ${config.envMapIntensity}</p>
+            
+            <p><strong>Shadow Settings:</strong></p>
+            <ul>
+                <li>Enabled: <span class="${config.shadowSettings.enabled ? 'flag-on' : 'flag-off'}">⬤</span></li>
+                <li>Radius: ${config.shadowSettings.radius}</li>
+                <li>Blur: ${config.shadowSettings.blur}</li>
+                <li>Darkness: ${config.shadowSettings.darkness}</li>
+            </ul>
+            
+            <p><strong>Model Preset:</strong> ${['Cube', 'Sphere', 'Torus', 'Character'][config.modelPreset]}</p>
+            <div class="model-preview model-${config.modelPreset}"></div>
+            
+            <p><strong>Particle System:</strong></p>
+            <ul>
+                <li>Count: ${config.particleSystem.count}</li>
+                <li>Size: ${config.particleSystem.size}</li>
+                <li>Speed: ${config.particleSystem.speed}</li>
+                <li>Spread: ${config.particleSystem.spread}</li>
+            </ul>
+            <div class="color-sample" style="background-color: ${config.particleSystem.color}"></div>
+            <p>Particle Color: ${config.particleSystem.color}</p>
+            <div class="particle-preview"></div>
         </div>
     `;
     
