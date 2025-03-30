@@ -1,4 +1,6 @@
 import * as config from 'config';
+import * as configExtensions from 'config-extensions';
+import { renderExtendedTweakables } from './display-extensions.js';
 
 // Setup display element
 const gameStatusElement = document.getElementById('game-status');
@@ -392,6 +394,9 @@ function renderTweakableValues() {
         </div>
         
     `;
+    
+    // Append the extended tweakable showcase
+    displayHTML += renderExtendedTweakables();
     
     showcaseElement.innerHTML = displayHTML;
     
