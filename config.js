@@ -154,3 +154,99 @@ export const enableHoverEffects = true;
 
 /* @tweakable Grid layout columns (min width in px) */
 export const gridColumnWidth = 300;
+
+/* @tweakable CSS gradient with multiple color stops */
+export const gradientColors = {
+  start: "#FF5722",
+  middle: "#FFC107",
+  end: "#4CAF50"
+};
+
+/* @tweakable Map with key-value pairs */
+export const configMap = new Map([
+  ["resolution", "1080p"],
+  ["quality", "high"],
+  ["antialiasing", true]
+]);
+
+/* @tweakable Set of unique values */
+export const uniqueLabels = new Set(["important", "urgent", "pending"]);
+
+/* @tweakable Quaternion rotation (w,x,y,z) */
+export const quaternionRotation = { w: 1, x: 0, y: 0, z: 0 };
+
+/* @tweakable Date and time selection */
+export const dateTimeValue = new Date("2023-11-15T14:30:00");
+
+/* @tweakable Custom enumeration with named values */
+export const renderMode = {
+  value: 1,
+  options: ["wireframe", "solid", "textured", "realistic"]
+};
+
+/* @tweakable Physics body settings */
+export const physicsBody = {
+  mass: 10.5,
+  restitution: 0.7,
+  friction: 0.3,
+  isStatic: false,
+  collisionGroup: 2
+};
+
+/* @tweakable Audio settings with frequency spectrum */
+export const audioSettings = {
+  volume: 0.8,
+  pitch: 1.0,
+  bass: 0.7,
+  treble: 0.5,
+  reverbLevel: 0.3,
+  equalizerBands: [0.6, 0.7, 0.5, 0.3, 0.4, 0.6, 0.7, 0.8]
+};
+
+/* @tweakable Complex nested structure */
+export const characterStats = {
+  baseAttributes: {
+    strength: 15,
+    dexterity: 12,
+    intelligence: 18,
+    constitution: 14
+  },
+  skills: [
+    { name: "Stealth", level: 7, masteryLevel: 2 },
+    { name: "Persuasion", level: 5, masteryLevel: 1 },
+    { name: "Arcana", level: 10, masteryLevel: 3 }
+  ],
+  equipment: {
+    weapon: { name: "Staff of Power", damage: 12, properties: ["magic", "two-handed"] },
+    armor: { name: "Mage Robes", protection: 5, properties: ["light", "enchanted"] }
+  }
+};
+
+/* @tweakable Texture tiling properties */
+export const textureTiling = { u: 2.0, v: 2.0, offsetU: 0.25, offsetV: 0.1 };
+
+/* @tweakable Custom color with alpha */
+export const colorWithAlpha = { r: 120, g: 80, b: 200, a: 0.7 };
+
+/* @tweakable Bezier curve control points */
+export const bezierControls = [
+  { x: 0, y: 0 },   // Start point
+  { x: 25, y: 75 },  // Control point 1
+  { x: 75, y: 25 },  // Control point 2
+  { x: 100, y: 100 } // End point
+];
+
+/* @tweakable Spline path with multiple points */
+export const pathPoints = [
+  { x: 10, y: 10 },
+  { x: 50, y: 80 },
+  { x: 90, y: 30 },
+  { x: 120, y: 120 }
+];
+
+/* @tweakable Weather effects configuration */
+export const weatherEffects = {
+  rain: { intensity: 0.6, direction: { x: 0.1, y: 1.0 }, size: 0.8 },
+  fog: { density: 0.3, color: "#AAAACC" },
+  wind: { speed: 5.2, gustiness: 0.4 }
+};

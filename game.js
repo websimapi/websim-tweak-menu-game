@@ -249,6 +249,148 @@ function renderTweakableValues() {
                 </div>
             </div>
         </div>
+        
+        <div class="category-section">
+            <div class="section-title">Advanced Data Types</div>
+            <div class="value-display">
+                <div class="value-item">
+                    <div class="value-label">CSS Gradient</div>
+                    <div class="gradient-preview" style="background: linear-gradient(to right, ${config.gradientColors.start}, ${config.gradientColors.middle}, ${config.gradientColors.end})"></div>
+                    <div class="value-content">${config.gradientColors.start} → ${config.gradientColors.middle} → ${config.gradientColors.end}</div>
+                </div>
+                
+                <div class="value-item wide-item">
+                    <div class="value-label">Map Values</div>
+                    <div class="value-content">
+                        ${Array.from(config.configMap.entries()).map(([key, value]) => 
+                            `<div>${key}: <span class="${typeof value === 'boolean' ? (value ? 'flag-on' : 'flag-off') : ''}">
+                            ${typeof value === 'boolean' ? '⬤' : value}</span></div>`
+                        ).join('')}
+                    </div>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-label">Set of Values</div>
+                    <div class="value-content">${Array.from(config.uniqueLabels).map(label => 
+                        `<span class="tag-item">${label}</span>`).join(' ')}
+                    </div>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-label">Quaternion</div>
+                    <div class="value-content">w: ${config.quaternionRotation.w.toFixed(2)}, 
+                        x: ${config.quaternionRotation.x.toFixed(2)}, 
+                        y: ${config.quaternionRotation.y.toFixed(2)}, 
+                        z: ${config.quaternionRotation.z.toFixed(2)}</div>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-label">Date/Time</div>
+                    <div class="value-content">${config.dateTimeValue.toLocaleString()}</div>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-label">Enum Selection</div>
+                    <div class="value-content">${config.renderMode.options[config.renderMode.value]}</div>
+                </div>
+                
+                <div class="value-item wide-item">
+                    <div class="value-label">Physics Properties</div>
+                    <div class="value-content">
+                        <div>Mass: ${config.physicsBody.mass}</div>
+                        <div>Restitution: ${config.physicsBody.restitution}</div>
+                        <div>Friction: ${config.physicsBody.friction}</div>
+                        <div>Static: <span class="${config.physicsBody.isStatic ? 'flag-on' : 'flag-off'}">⬤</span></div>
+                        <div>Collision Group: ${config.physicsBody.collisionGroup}</div>
+                    </div>
+                </div>
+                
+                <div class="value-item wide-item">
+                    <div class="value-label">Audio Settings</div>
+                    <div class="audio-visualizer">
+                        ${config.audioSettings.equalizerBands.map(value => 
+                            `<div class="eq-band" style="height: ${value * 100}%"></div>`).join('')}
+                    </div>
+                    <div class="value-content">
+                        <div>Volume: ${config.audioSettings.volume}</div>
+                        <div>Pitch: ${config.audioSettings.pitch}</div>
+                        <div>Bass: ${config.audioSettings.bass}</div>
+                        <div>Treble: ${config.audioSettings.treble}</div>
+                    </div>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-label">Texture Tiling</div>
+                    <div class="texture-preview" style="background-size: ${config.textureTiling.u * 25}% ${config.textureTiling.v * 25}%; 
+                        background-position: ${config.textureTiling.offsetU * 100}% ${config.textureTiling.offsetV * 100}%"></div>
+                    <div class="value-content">U: ${config.textureTiling.u}, V: ${config.textureTiling.v}</div>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-label">RGBA Color</div>
+                    <div class="color-sample" style="background-color: rgba(${config.colorWithAlpha.r}, ${config.colorWithAlpha.g}, ${config.colorWithAlpha.b}, ${config.colorWithAlpha.a})"></div>
+                    <div class="value-content">rgba(${config.colorWithAlpha.r}, ${config.colorWithAlpha.g}, ${config.colorWithAlpha.b}, ${config.colorWithAlpha.a})</div>
+                </div>
+                
+                <div class="value-item wide-item">
+                    <div class="value-label">Bezier Curve</div>
+                    <svg height="120" width="120" style="background-color: #222; border-radius: 4px;">
+                        <path d="M ${config.bezierControls[0].x} ${config.bezierControls[0].y} 
+                                C ${config.bezierControls[1].x} ${config.bezierControls[1].y}, 
+                                  ${config.bezierControls[2].x} ${config.bezierControls[2].y}, 
+                                  ${config.bezierControls[3].x} ${config.bezierControls[3].y}" 
+                              stroke="#2196F3" fill="none" stroke-width="2"/>
+                        ${config.bezierControls.map((point, i) => 
+                            `<circle cx="${point.x}" cy="${point.y}" r="3" fill="${i === 0 || i === 3 ? '#4CAF50' : '#FFC107'}"/>`
+                        ).join('')}
+                    </svg>
+                </div>
+                
+                <div class="value-item wide-item">
+                    <div class="value-label">Character Stats</div>
+                    <div class="char-stats-display">
+                        <div class="stats-section">
+                            <div class="stats-title">Attributes</div>
+                            <div class="stats-bars">
+                                ${Object.entries(config.characterStats.baseAttributes).map(([key, value]) => 
+                                    `<div class="stat-row">
+                                        <div class="stat-name">${key}</div>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" style="width: ${value * 5}%"></div>
+                                        </div>
+                                        <div class="stat-value">${value}</div>
+                                    </div>`
+                                ).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="value-item wide-item">
+                    <div class="value-label">Weather Effects</div>
+                    <div class="weather-preview">
+                        <div class="weather-rain" style="opacity: ${config.weatherEffects.rain.intensity}"></div>
+                        <div class="weather-fog" style="opacity: ${config.weatherEffects.fog.density}; background-color: ${config.weatherEffects.fog.color}"></div>
+                    </div>
+                    <div class="value-content">
+                        <div>Rain: ${config.weatherEffects.rain.intensity * 100}%</div>
+                        <div>Fog: ${config.weatherEffects.fog.density * 100}%</div>
+                        <div>Wind: ${config.weatherEffects.wind.speed} m/s</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section">
+            <div class="section-title">Advanced Types</div>
+            <div class="value-display">
+                <div class="value-item">
+                    <div class="value-label">Trigger Button</div>
+                    <div class="value-content">${config.triggerButton}</div>
+                </div>
+            </div>
+        </div>
+        
     `;
     
     showcaseElement.innerHTML = displayHTML;

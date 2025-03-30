@@ -342,3 +342,126 @@ progress {
     margin-right: 10px;
     vertical-align: middle;
 }
+
+.wide-item {
+    grid-column: span 2;
+}
+
+.tag-item {
+    display: inline-block;
+    background: #2196F3;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin: 3px;
+    font-size: 0.8rem;
+}
+
+.gradient-preview {
+    height: 30px;
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+.audio-visualizer {
+    display: flex;
+    height: 50px;
+    align-items: flex-end;
+    gap: 2px;
+    margin: 10px 0;
+}
+
+.eq-band {
+    flex: 1;
+    background-color: #4CAF50;
+    min-height: 2px;
+}
+
+.texture-preview {
+    height: 60px;
+    width: 100%;
+    background-color: #444;
+    background-image: repeating-linear-gradient(45deg, #555 0, #555 10px, #444 10px, #444 20px);
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+.char-stats-display {
+    padding: 10px;
+    background-color: #222;
+    border-radius: 4px;
+}
+
+.stats-section {
+    margin-bottom: 10px;
+}
+
+.stats-title {
+    font-weight: bold;
+    color: #FFC107;
+    margin-bottom: 5px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    margin: 4px 0;
+}
+
+.stat-name {
+    width: 30%;
+    text-transform: capitalize;
+}
+
+.stat-bar {
+    flex: 1;
+    height: 8px;
+    background-color: #333;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    background-color: #4CAF50;
+}
+
+.stat-value {
+    width: 10%;
+    text-align: right;
+    margin-left: 5px;
+}
+
+.weather-preview {
+    position: relative;
+    height: 100px;
+    background: linear-gradient(to bottom, #87CEEB, #1E90FF);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.weather-rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to bottom, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.6) 100%);
+    background-size: 10px 20px;
+    animation: rain 0.5s linear infinite;
+}
+
+.weather-fog {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes rain {
+    0% { background-position: 0px 0px; }
+    100% { background-position: 0px 20px; }
+}
