@@ -112,3 +112,45 @@ export const particleSystem = {
   color: "#00AAFF",
   spread: 10
 };
+
+/* @tweakable Page background color */
+export const pageBackgroundColor = "#121212";
+
+/* @tweakable Content background color */
+export const contentBackgroundColor = "#1e1e1e";
+
+/* @tweakable Primary text color */
+export const primaryTextColor = "#ffffff";
+
+/* @tweakable Primary accent color */
+export const primaryAccentColor = "#4CAF50";
+
+/* @tweakable Secondary accent color */
+export const secondaryAccentColor = "#2196F3";
+
+/* @tweakable Status indicator color */
+export const statusColor = "#FFC107";
+
+/* @tweakable Card background color */
+export const cardBackgroundColor = "#333";
+
+/* @tweakable Card hover shadow size (px) */
+export const cardShadowSize = 15;
+
+/* @tweakable Section spacing (px) */
+export const sectionSpacing = 20;
+
+/* @tweakable Animation speed (s) */
+export const uiAnimationSpeed = 0.2;
+
+/* @tweakable Font size scale (1.0 = normal) */
+export const fontSizeScale = 1.0;
+
+/* @tweakable Border radius size (px) */
+export const borderRadiusSize = 8;
+
+/* @tweakable Enable hover effects */
+export const enableHoverEffects = true;
+
+/* @tweakable Grid layout columns (min width in px) */
+export const gridColumnWidth = 300;
